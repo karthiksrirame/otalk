@@ -24,7 +24,7 @@
 
 ## Getting started
 
-Requirements: Node.js 26+, npm, Windows 10/11 x64 for packaging.
+Requirements: Node.js 22+ (tested on Node 26.15.1), npm, Windows 10/11 x64 for packaging.
 
 ```powershell
 npm install
@@ -35,6 +35,8 @@ npm run dist       # build + NSIS installer into dist/
 ```
 
 The installer is written to `dist/Otalk-0.1.0-Setup.exe`. Install location is per-user (`%LOCALAPPDATA%\Programs\Otalk`); silent install is supported with `/S`.
+
+No code-signing certificate is required to build: if `CSC_LINK` is not set, electron-builder produces an unsigned installer. The releases in this repo are signed with a self-signed preview certificate (see [Code signing](#code-signing-preview)).
 
 ### Environment
 
@@ -81,4 +83,6 @@ build/        Installer theme assets, NSIS include, preview public certificate
 
 ## License
 
-Private preview. Not yet open source; no license is granted until one is added.
+MIT — see [LICENSE](LICENSE).
+
+Otalk is an independent project and is not affiliated with AniList or MyAnimeList.
